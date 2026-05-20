@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Minemora · Hunger Games</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cinzel+Decorative:wght@700&family=Rajdhani:wght@400;500;600;700&display=swap"
+            rel="stylesheet" />
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <!-- ░░░ PARTICLES CANVAS ░░░ -->
+        <canvas id="particles-canvas"></canvas>
+
+        <!-- ░░░ NAVBAR ░░░ -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <span class="brand-mine">MINE</span><span class="brand-mora">MORA</span>
+                <span class="brand-separator">·</span>
+                <span class="brand-mode">HUNGER GAMES</span>
+            </div>
+            <div class="nav-links">
+                <a href="#leaderboard" class="nav-link">Clasificación</a>
+                <a href="#stats" class="nav-link">Estadísticas</a>
+                <a href="#rules" class="nav-link">Reglas</a>
+            </div>
+        </nav>
+
+        <!-- ░░░ HERO ░░░ -->
+        <header class="hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-fire-left"></div>
+            <div class="hero-fire-right"></div>
+            <div class="hero-content">
+                <div class="season-badge">SEASON 2026 · EN VIVO</div>
+                <h1 class="hero-title">
+                    <span class="title-line-1">HUNGER</span>
+                    <span class="title-line-2">GAMES</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Que los juegos estén siempre a tu favor.<br />
+                    Solo uno puede sobrevivir.
+                </p>
+                <div class="hero-stats-row" id="hero-global-stats">
+                    <div class="hero-stat">
+                        <span class="hero-stat-value" id="total-players">—</span>
+                        <span class="hero-stat-label">Jugadores</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-value" id="total-games">—</span>
+                        <span class="hero-stat-label">Partidas</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-value" id="total-kills">—</span>
+                        <span class="hero-stat-label">Kills Totales</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-scroll-hint">
+                <span>▼</span>
+            </div>
+        </header>
+
+        <!-- ░░░ PODIUM ░░░ -->
+        <section class="podium-section" id="leaderboard">
+            <div class="section-header">
+                <div class="section-tag">CLASIFICACIÓN</div>
+                <h2 class="section-title">Podio de Campeones</h2>
+                <p class="section-sub">Los tres mejores tributos de la arena</p>
+            </div>
+
+            <div class="podium-wrapper" id="podium">
+                <!-- filled by JS -->
+                <div class="podium-loading">
+                    <div class="ember-spinner"></div>
+                    <span>Cargando arena...</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ░░░ LEADERBOARD TABLE ░░░ -->
+        <section class="table-section" id="stats">
+            <div class="table-container">
+                <div class="table-controls">
+                    <input type="text" id="search-input" class="search-bar" placeholder="🔍  Buscar jugador..." />
+                    <div class="sort-tabs">
+                        <button class="sort-tab active" data-sort="wins">Victorias</button>
+                        <button class="sort-tab" data-sort="kills">Kills</button>
+                        <button class="sort-tab" data-sort="kd">K/D</button>
+                        <button class="sort-tab" data-sort="games_played">Partidas</button>
+                    </div>
+                </div>
+
+                <div class="table-scroll">
+                    <table class="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Jugador</th>
+                                <th>País</th>
+                                <th class="sortable" data-col="wins">Victorias</th>
+                                <th class="sortable" data-col="kills">Kills</th>
+                                <th class="sortable" data-col="deaths">Muertes</th>
+                                <th class="sortable" data-col="kd">K/D</th>
+                                <th class="sortable" data-col="games_played">Partidas</th>
+                                <th>Win %</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-body">
+                            <tr class="loading-row">
+                                <td colspan="9">
+                                    <div class="ember-spinner"></div>
+                                    <span>Cargando datos...</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ░░░ RULES SECTION ░░░ -->
+        <section class="rules-section" id="rules">
+            <div class="section-header">
+                <div class="section-tag">ARENA</div>
+                <h2 class="section-title">Reglas del Juego</h2>
+            </div>
+            <div class="rules-grid">
+                <div class="rule-card">
+                    <div class="rule-icon">⚔️</div>
+                    <h3>Combat</h3>
+                    <p>
+                        Elimina a los demás tributos para sobrevivir. Cada kill otorga puntos extra basados en el
+                        ranking del enemigo.
+                    </p>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-icon">🏹</div>
+                    <h3>Cornucopia</h3>
+                    <p>
+                        Al inicio, los jugadores acceden al mapa desde distintos puntos. El centro contiene los mejores
+                        recursos.
+                    </p>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-icon">🔥</div>
+                    <h3>Borde de Fuego</h3>
+                    <p>El mapa se reduce con el tiempo. Los jugadores fuera del área segura reciben daño continuo.</p>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-icon">👑</div>
+                    <h3>Victoria</h3>
+                    <p>El último jugador en pie gana. Las victorias tienen mayor peso en el ranking que los kills.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ░░░ PLAYER MODAL ░░░ -->
+        <div id="player-modal" class="modal-overlay hidden">
+            <div class="modal-box">
+                <button class="modal-close" id="modal-close-btn">&times;</button>
+                <div class="modal-skin-area">
+                    <img id="modal-skin" src="" alt="Skin" class="modal-skin-img" />
+                    <div class="modal-rank-badge" id="modal-rank">#1</div>
+                </div>
+                <div class="modal-info">
+                    <h2 class="modal-username" id="modal-username">—</h2>
+                    <div class="modal-country" id="modal-country"></div>
+                    <div class="modal-stats-grid">
+                        <div class="mstat">
+                            <span class="mstat-val" id="mstat-wins">—</span>
+                            <span class="mstat-label">Victorias</span>
+                        </div>
+                        <div class="mstat">
+                            <span class="mstat-val" id="mstat-kills">—</span>
+                            <span class="mstat-label">Kills</span>
+                        </div>
+                        <div class="mstat">
+                            <span class="mstat-val" id="mstat-deaths">—</span>
+                            <span class="mstat-label">Muertes</span>
+                        </div>
+                        <div class="mstat">
+                            <span class="mstat-val" id="mstat-kd">—</span>
+                            <span class="mstat-label">K/D Ratio</span>
+                        </div>
+                        <div class="mstat">
+                            <span class="mstat-val" id="mstat-games">—</span>
+                            <span class="mstat-label">Partidas</span>
+                        </div>
+                        <div class="mstat">
+                            <span class="mstat-val" id="mstat-winrate">—</span>
+                            <span class="mstat-label">Win %</span>
+                        </div>
+                    </div>
+                    <div class="modal-quote" id="modal-quote"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ░░░ TOAST ░░░ -->
+        <div id="toast" class="toast hidden"></div>
+
+        <!-- ░░░ FOOTER ░░░ -->
+        <footer class="footer">
+            <div class="footer-main">
+                <div class="footer-left">
+                    <div class="footer-brand-row">
+                        <img
+                            class="footer-logo"
+                            src="https://mc-heads.net/avatar/iAsvel/48"
+                            alt="iAsvel"
+                            onerror="this.style.display = 'none'" />
+                        <div>
+                            <div class="footer-brand-name">
+                                <span class="brand-mine">MINE</span><span class="brand-mora">MORA</span>
+                                <span class="footer-brand-mode">HUNGER GAMES</span>
+                            </div>
+                            <p class="footer-tagline">El torneo más épico de Minecraft PvP</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-right">
+                    <span class="footer-dev-label">DESARROLLADO POR</span>
+                    <div class="footer-dev-avatar">
+                        <img
+                            src="https://mc-heads.net/avatar/iAsvel/48"
+                            alt="iAsvel"
+                            onerror="this.style.display = 'none'" />
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 &nbsp;|&nbsp; Minemora Events &amp; Vels Community</span>
+                <span class="footer-love">HECHO CON <span class="heart">♥</span> PARA LA COMUNIDAD</span>
+            </div>
+        </footer>
+
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="main.js"></script>
+    </body>
+</html>

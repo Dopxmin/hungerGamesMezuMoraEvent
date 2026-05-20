@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Admin · Minemora Hunger Games</title>
+        <!-- Sin indexación por bots -->
+        <meta name="robots" content="noindex, nofollow" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap"
+            rel="stylesheet" />
+        <link rel="stylesheet" href="../css/style.css" />
+        <link rel="stylesheet" href="acss/admin.css" />
+    </head>
+    <body class="admin-body">
+        <!-- ░░░ LOGIN GATE ░░░ -->
+        <div id="login-gate" class="login-gate">
+            <div class="login-box">
+                <div class="login-logo"><span class="brand-mine">MINE</span><span class="brand-mora">MORA</span></div>
+                <h1 class="login-title">Panel de Administración</h1>
+                <p class="login-sub">Hunger Games · Season 2026</p>
+                <div class="login-form">
+                    <div class="form-row">
+                        <label>Correo</label>
+                        <input
+                            type="email"
+                            id="login-email"
+                            placeholder="admin@ejemplo.com"
+                            autocomplete="username"
+                            autofocus />
+                    </div>
+                    <div class="form-row">
+                        <label>Contraseña</label>
+                        <input
+                            type="password"
+                            id="login-password"
+                            placeholder="••••••••••••"
+                            autocomplete="current-password" />
+                    </div>
+                    <div id="login-error" class="login-error hidden"></div>
+                    <button id="login-btn" class="btn-primary btn-full">
+                        <span id="login-btn-text">Entrar</span>
+                    </button>
+                </div>
+                <a href="../index.html" class="login-back">← Volver al sitio público</a>
+            </div>
+        </div>
+
+        <!-- ░░░ ADMIN PANEL (hidden until login) ░░░ -->
+        <div id="admin-panel" class="hidden">
+            <!-- TOPBAR -->
+            <header class="admin-topbar">
+                <div class="admin-brand">
+                    <span class="brand-mine">MINE</span><span class="brand-mora">MORA</span>
+                    <span class="admin-brand-sep">·</span>
+                    <span class="admin-brand-label">Admin</span>
+                </div>
+                <nav class="admin-tabs">
+                    <button class="admin-tab active" data-tab="players">⚔️ Jugadores</button>
+                    <button class="admin-tab" data-tab="add">➕ Añadir</button>
+                    <button class="admin-tab" data-tab="stats">📊 Resumen</button>
+                </nav>
+                <div class="admin-topbar-right">
+                    <a href="../index.html" class="btn-secondary btn-sm" target="_blank">Ver sitio ↗</a>
+                    <button id="logout-btn" class="btn-danger btn-sm">Salir</button>
+                </div>
+            </header>
+
+            <!-- MAIN CONTENT -->
+            <main class="admin-main">
+                <!-- ── TAB: PLAYERS ── -->
+                <section id="tab-players" class="admin-content active">
+                    <div class="admin-section-header">
+                        <h2>Jugadores Registrados</h2>
+                        <div class="admin-header-actions">
+                            <input
+                                type="text"
+                                id="admin-search"
+                                class="search-bar search-bar-sm"
+                                placeholder="🔍  Buscar jugador..." />
+                            <span id="player-count" class="player-count-badge">— jugadores</span>
+                        </div>
+                    </div>
+
+                    <div id="players-grid" class="players-grid">
+                        <div class="admin-loading">
+                            <div class="ember-spinner"></div>
+                            <span>Cargando jugadores...</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ── TAB: ADD/EDIT ── -->
+                <section id="tab-add" class="admin-content hidden">
+                    <div class="admin-section-header">
+                        <h2 id="form-section-title">Añadir Jugador</h2>
+                        <button id="form-cancel-btn" class="btn-secondary btn-sm hidden">✕ Cancelar Edición</button>
+                    </div>
+
+                    <div class="form-card">
+                        <input type="hidden" id="edit-player-id" />
+
+                        <div class="form-grid-2">
+                            <div class="form-row">
+                                <label>IGN (Nombre en el juego) <span class="req">*</span></label>
+                                <input type="text" id="form-username" placeholder="Nombre del jugador" />
+                            </div>
+                            <div class="form-row">
+                                <label>UUID Minecraft</label>
+                                <input type="text" id="form-uuid" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" />
+                                <span class="form-hint">El skin se carga automáticamente desde el IGN.</span>
+                            </div>
+                            <div class="form-row">
+                                <label>País</label>
+                                <input type="text" id="form-country" placeholder="MX, AR, CO, ES..." maxlength="4" />
+                            </div>
+                            <div class="form-row">
+                                <label>Frase / Quote</label>
+                                <input type="text" id="form-quote" placeholder="Frase del jugador..." />
+                            </div>
+                        </div>
+
+                        <div class="form-divider">
+                            <span>Estadísticas</span>
+                        </div>
+
+                        <div class="form-grid-4">
+                            <div class="form-row">
+                                <label>🏆 Victorias</label>
+                                <input type="number" id="form-wins" value="0" min="0" />
+                            </div>
+                            <div class="form-row">
+                                <label>⚔️ Kills</label>
+                                <input type="number" id="form-kills" value="0" min="0" />
+                            </div>
+                            <div class="form-row">
+                                <label>💀 Muertes</label>
+                                <input type="number" id="form-deaths" value="0" min="0" />
+                            </div>
+                            <div class="form-row">
+                                <label>🎮 Partidas</label>
+                                <input type="number" id="form-games" value="0" min="0" />
+                            </div>
+                        </div>
+
+                        <!-- Skin preview -->
+                        <div class="skin-preview-row" id="skin-preview-row">
+                            <div class="skin-preview-label">Vista previa del skin</div>
+                            <div class="skin-preview-box">
+                                <img id="skin-preview-img" src="" alt="Skin preview" />
+                                <span id="skin-preview-empty">Ingresa el IGN para ver el skin</span>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button id="form-save-btn" class="btn-primary btn-lg">Guardar Jugador</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ── TAB: STATS ── -->
+                <section id="tab-stats" class="admin-content hidden">
+                    <div class="admin-section-header">
+                        <h2>Resumen del Servidor</h2>
+                    </div>
+
+                    <div class="stats-overview-grid" id="stats-overview">
+                        <div class="stat-overview-card">
+                            <div class="stat-ov-icon">👤</div>
+                            <div class="stat-ov-val" id="ov-players">—</div>
+                            <div class="stat-ov-label">Jugadores</div>
+                        </div>
+                        <div class="stat-overview-card">
+                            <div class="stat-ov-icon">🎮</div>
+                            <div class="stat-ov-val" id="ov-games">—</div>
+                            <div class="stat-ov-label">Partidas Totales</div>
+                        </div>
+                        <div class="stat-overview-card">
+                            <div class="stat-ov-icon">⚔️</div>
+                            <div class="stat-ov-val" id="ov-kills">—</div>
+                            <div class="stat-ov-label">Kills Totales</div>
+                        </div>
+                        <div class="stat-overview-card">
+                            <div class="stat-ov-icon">📊</div>
+                            <div class="stat-ov-val" id="ov-kd">—</div>
+                            <div class="stat-ov-label">K/D Global</div>
+                        </div>
+                    </div>
+
+                    <div class="top-cards-row">
+                        <div class="top-card">
+                            <div class="top-card-title">🏆 Más Victorias</div>
+                            <div id="top-wins-list" class="top-list"></div>
+                        </div>
+                        <div class="top-card">
+                            <div class="top-card-title">⚔️ Más Kills</div>
+                            <div id="top-kills-list" class="top-list"></div>
+                        </div>
+                        <div class="top-card">
+                            <div class="top-card-title">📈 Mejor K/D</div>
+                            <div id="top-kd-list" class="top-list"></div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- ░░░ CONFIRM MODAL ░░░ -->
+        <div id="confirm-modal" class="modal-overlay hidden">
+            <div class="modal-box confirm-box">
+                <h3 class="confirm-title">¿Eliminar jugador?</h3>
+                <p class="confirm-msg" id="confirm-msg"></p>
+                <div class="confirm-actions">
+                    <button id="confirm-cancel" class="btn-secondary">Cancelar</button>
+                    <button id="confirm-ok" class="btn-danger">Sí, eliminar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ░░░ TOAST ░░░ -->
+        <div id="toast" class="toast hidden"></div>
+
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="ajs/admin.js"></script>
+    </body>
+</html>
